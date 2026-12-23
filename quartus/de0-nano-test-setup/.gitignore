@@ -5,3 +5,7 @@ output_files
 *.qsf
 *.qws
 *.vhd
+/sim/build
+/sim/*.exe
+/sim/*.o
+!/sim/*.vhd

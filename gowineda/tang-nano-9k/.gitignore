@@ -1,1 +1,4 @@
 work/
+/sim/build
+/sim/*.exe
+/sim/*.o

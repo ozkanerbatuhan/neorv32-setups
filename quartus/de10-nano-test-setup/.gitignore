@@ -4,3 +4,6 @@ output_files
 *.qpf
 *.qsf
 *.qws
+/sim/build
+/sim/*.exe
+/sim/*.o
