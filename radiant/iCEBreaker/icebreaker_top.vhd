@@ -96,7 +96,7 @@ architecture icebreaker_top_rtl of icebreaker_top is
   signal io_spi_sdi : std_ulogic;
   signal io_spi_sdo : std_ulogic;
   signal io_spi_csn : std_ulogic_vector(7 downto 0);
-  signal io_gpio_o  : std_ulogic_vector(63 downto 0);
+  signal io_gpio_o  : std_ulogic_vector(31 downto 0);
 
 begin
 
@@ -136,10 +136,11 @@ begin
   generic map ( -- add configuration options as required
     -- General --
     CLOCK_FREQUENCY   => f_clock_c, -- clock frequency of clk_i in Hz
-    INT_BOOTLOADER_EN => true,      -- boot configuration: true = boot explicit bootloader; false = boot from int/ext (I)MEM
+    BOOT_MODE_SELECT  => 0,         -- boot via internal bootloader
 
     -- RISC-V CPU Extensions --
-    RISCV_ISA_A       => true,      -- implement atomic memory operations extension?
+    RISCV_ISA_Zaamo   => true,      -- implement atomic read-modify-write operations extension?
+    RISCV_ISA_Zalrsc  => true,      -- implement atomic reservation-set operations extension?
     RISCV_ISA_M       => true,      -- implement mul/div extension?
     RISCV_ISA_U       => true,      -- implement user mode extension?
     RISCV_ISA_Zicntr  => true,      -- implement base counters?
@@ -154,8 +155,8 @@ begin
     DMEM_SIZE => 64*1024,   -- size of processor-internal data memory in bytes
 
     -- Processor peripherals --
-    IO_GPIO_NUM       => 32,        -- number of GPIO input/output pairs (0..64)
-    IO_MTIME_EN       => true,      -- implement machine system timer (MTIME)?
+    IO_GPIO_NUM       => 32,        -- number of GPIO input/output pairs (0..32)
+    IO_CLINT_EN       => true,      -- implement core local interruptor (CLINT)?
     IO_UART0_EN       => true,      -- implement primary universal asynchronous receiver/transmitter (UART0)?
     IO_UART0_RX_FIFO  => 64,        -- RX fifo depth, has to be a power of two, min 1
     IO_UART0_TX_FIFO  => 64,        -- TX fifo depth, has to be a power of two, min 1

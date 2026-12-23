@@ -87,13 +87,13 @@ architecture neorv32_upduino_v3_top_rtl of neorv32_upduino_v3_top is
   signal cpu_rstn : std_ulogic;
 
   -- internal IO connection --
-  signal con_pwm     : std_ulogic_vector(11 downto 0);
+  signal con_pwm     : std_ulogic_vector(31 downto 0);
   signal con_spi_sck : std_ulogic;
   signal con_spi_sdi : std_ulogic;
   signal con_spi_sdo : std_ulogic;
   signal con_spi_csn : std_ulogic_vector(07 downto 0);
-  signal con_gpio_i  : std_ulogic_vector(63 downto 0);
-  signal con_gpio_o  : std_ulogic_vector(63 downto 0);
+  signal con_gpio_i  : std_ulogic_vector(31 downto 0);
+  signal con_gpio_o  : std_ulogic_vector(31 downto 0);
 
   -- TWI tri-state drivers --
   signal twi_sda_i, twi_sda_o, twi_scl_i, twi_scl_o : std_ulogic;
@@ -139,7 +139,7 @@ begin
   generic map (
     -- General --
     CLOCK_FREQUENCY    => f_clock_c,   -- clock frequency of clk_i in Hz
-    INT_BOOTLOADER_EN  => true,        -- boot configuration: true = boot explicit bootloader; false = boot from int/ext (I)MEM
+    BOOT_MODE_SELECT   => 0,           -- boot via internal bootloader
 
     -- RISC-V CPU Extensions --
     RISCV_ISA_C        => true,        -- implement compressed extension?
@@ -157,11 +157,11 @@ begin
 
     -- Processor peripherals --
     IO_GPIO_NUM        => 4,           -- implement general purpose input/output port unit (GPIO)?
-    IO_MTIME_EN        => true,        -- implement machine system timer (MTIME)?
+    IO_CLINT_EN        => true,        -- implement core local interruptor (CLINT)?
     IO_UART0_EN        => true,        -- implement primary universal asynchronous receiver/transmitter (UART0)?
     IO_SPI_EN          => true,        -- implement serial peripheral interface (SPI)?
     IO_TWI_EN          => true,        -- implement two-wire interface (TWI)?
-    IO_PWM_NUM_CH      => 3,           -- number of PWM channels to implement (0..60); 0 = disabled
+    IO_PWM_NUM         => 3,           -- number of PWM channels to implement (0..32); 0 = disabled
     IO_WDT_EN          => true         -- implement watch dog timer (WDT)?
   )
   port map (
@@ -200,7 +200,7 @@ begin
   twi_scl_i  <= std_ulogic(twi_scl_io);
 
   -- GPIO --
-  con_gpio_i <= x"000000000000000" & gpio_i(3 downto 0);
+  con_gpio_i <= x"0000000" & gpio_i(3 downto 0);
   gpio_o(3 downto 0) <= con_gpio_o(3 downto 0);
 
   -- SPI --

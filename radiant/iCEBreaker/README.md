@@ -19,7 +19,7 @@
 * CPU: `rv32imau_Zicsr_Zicntr_Zifencei`
 * Memory: 64kB instruction memory (internal IMEM, instantiating 2x SRAM primitives), 64kB data memory (internal DMEM, instantiating 2x SRAM primitives), 4kB bootloader ROM (inferring blockRAM)
   * make sure to update/override the linker script configurations accordingly to utilizes the full memory capacity
-* Peripherals: `GPIO`, `MTIME`, `UART0` + FIFOs, `SPI`
+* Peripherals: `GPIO`, `CLINT`, `UART0` + FIFOs, `SPI`
 * Clock: 24 MHz from PLL, driven by 12 MHz on-chip HF oscillator
 * Reset: from PLL's "lock" signal, PLL is reset by the on-board user-button
 * Tested with processor version [`1.9.4.10`](https://github.com/stnolting/neorv32/blob/master/CHANGELOG.md)

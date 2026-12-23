@@ -18,7 +18,7 @@ and a set of standard peripherals like UART, TWI and SPI.
 
 * CPU: `rv32imcu_Zicsr_Zicntr`
 * Memory: 64kB instruction memory (internal IMEM), 64kB data memory (internal DMEM), 4kB bootloader ROM
-* Peripherals: `GPIO`, `MTIME`, `UART0`, `SPI`, `TWI`, `PWM`, `WDT`
+* Peripherals: `GPIO`, `CLINT`, `UART0`, `SPI`, `TWI`, `PWM`, `WDT`
 * Clock: 24 MHz from on-chip HF oscillator
 * Reset: indirect reset via FPGA re-reconfiguration pin (`creset_n`)
 * Tested with processor version [`1.9.4.10`](https://github.com/stnolting/neorv32/blob/master/CHANGELOG.md)
